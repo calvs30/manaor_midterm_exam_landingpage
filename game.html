@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Farm2Juan - Harvest Catcher</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+    <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+
+</head>
+<body class="bg-green-100 min-h-screen flex flex-col">
+    <nav class="p-5 bg-white shadow md:flex md:items-center md:justify-between fixed w-full top-0 z-50">
+        <div class="flex justify-between items-center">
+            <a href="index.html" class="flex items-center gap-2">
+                <img 
+                    src="images/logo.png" 
+                    alt="FreshRoots Logo" 
+                    class="w-10 h-10 object-contain">
+                <span class="text-2xl flex items-center gap-0">
+                    <span class="font-bold text-teal-800">Farm2</span>
+                    <span class="italic font-semibold text-lime-500">Juan</span>
+                </span>
+            </a>
+
+            <span class="text-3xl cursor-pointer md:hidden block">
+                <ion-icon name="menu" onclick="Menu(this)" class="text-teal-950"></ion-icon>
+            </span>
+        </div>
+
+        <ul class="md:flex md:flex-1 md:justify-center md:items-center z-[-1] md:z-auto md:static absolute bg-white w-full left-0 
+        md:w-auto md:py-0 py-4 md:pl-0 pl-7 md:opacity-100 opacity-0 top-[-400px] transition-all ease-in duration-500">
+
+            <li class="mx-4 my-6 md:my-0">
+                <a href="index.html" class="text-xl font-semibold text-teal-900 hover:text-lime-500 duration-500">Home</a>
+            </li>
+
+            <li class="mx-4 my-6 md:my-0">
+                <a href="index.html#about" class="text-xl font-semibold text-teal-900 hover:text-lime-500 duration-500">About</a>
+            </li>
+
+            <li class="mx-4 my-6 md:my-0">
+                <a href="index.html#services" class="text-xl font-semibold text-teal-900 hover:text-lime-500 duration-500">Services</a>
+            </li>
+
+            <li class="mx-4 my-6 md:my-0">
+                <a href="game.html" class="text-xl font-semibold text-teal-900 hover:text-lime-500 duration-500">Game</a>
+            </li>
+
+            <li class="mx-4 my-6 md:my-0">
+                <a href="index.html#faq" class="text-xl font-semibold text-teal-900 hover:text-lime-500 duration-500">FAQ</a>
+            </li>
+        </ul>
+
+        <div class="hidden md:block">
+            <a href="index.html#contact" class="flex items-center gap-2 font-bold bg-gradient-to-r from-green-600 to-blue-600 text-white px-4 py-3 rounded-xl shadow-md hover:opacity-90 transition">
+                CONTACT US
+            </a>
+        </div>
+    </nav>
+
+    <main class="flex flex-1 items-center justify-center pt-32 pb-10">
+        <canvas id="gameCanvas" width="600" height="520" class="bg-white border shadow-lg rounded-lg"></canvas>
+    </main>
+
+    <footer class="bg-gray-100 text-gray-700 px-8 md:px-20 py-12">
+        <div class="grid md:grid-cols-3 gap-10 text-center md:text-left">
+
+            <div>
+            <div class="flex items-center gap-2 mb-4 justify-center md:justify-start">
+                <img 
+                    src="images/logo.png" 
+                    alt="FreshRoots Logo" 
+                    class="w-10 h-10 object-contain">
+                <span class="text-2xl flex items-center gap-0">
+                    <span class="font-bold text-teal-800">Farm2</span>
+                    <span class="italic font-semibold text-lime-500">Juan</span>
+                </span>
+            </div>
+            <p class="text-base mb-4">
+                The Philippines newest agri-tech platform built to support farmers and agribusinesses across the archipelago in 2026 and beyond.
+            </p>
+
+            <h3 class="text-teal-900 font-bold mb-2">Social Media</h3>
+            <div class="flex gap-3 justify-center md:justify-start">
+                <div class="bg-white p-2 rounded-md shadow hover:bg-green-100 cursor-pointer flex items-center justify-center">
+                    <img src="https://cdn-icons-png.flaticon.com/512/59/59439.png" 
+                        alt="Facebook" 
+                        class="w-5 h-5 object-contain">
+                </div>
+
+                <div class="bg-white p-2 rounded-md shadow hover:bg-green-100 cursor-pointer flex items-center justify-center">
+                    <img src="https://icon-icons.com/download-file?file=https%3A%2F%2Fimages.icon-icons.com%2F2389%2FPNG%2F512%2Flinkedin_in_logo_icon_145103.png&id=145103&pack_or_individual=pack" 
+                        alt="LinkedIn" 
+                        class="w-5 h-5 object-contain">
+                </div>
+
+                <div class="bg-white p-2 rounded-md shadow hover:bg-green-100 cursor-pointer flex items-center justify-center">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT77zOfVko7RU0rISsOapL8Frrgj51a_5bD4w&s" 
+                        alt="Instagram" 
+                        class="w-5 h-5 object-contain">
+                </div>
+
+                <div class="bg-white p-2 rounded-md shadow hover:bg-green-100 cursor-pointer flex items-center justify-center">
+                    <img src="https://logoeps.com/wp-content/uploads/2025/02/Twitter-X-logo-200x200.png" 
+                        alt="X" 
+                        class="w-5 h-5 object-contain">
+                </div>
+            </div>
+            </div>
+
+            <div class="md:col-span-2 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 justify-items-center md:justify-items-end">
+
+                <div>
+                    <h3 class="text-teal-900 font-bold mb-2">Quick Links</h3>
+                    <ul class="space-y-2 text-base">
+                        <li><a href="index.html" class="hover:text-green-600">Home</a></li>
+                        <li><a href="index.html#about" class="hover:text-green-600">About</a></li>
+                        <li><a href="index.html#services" class="hover:text-green-600">Services</a></li>
+                        <li><a href="index.html#game" class="hover:text-green-600">Game</a></li>
+                        <li><a href="indext.html#contact" class="hover:text-green-600">Contact</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h3 class="text-teal-900 font-bold mb-2">Services</h3>
+                    <ul class="space-y-2 text-base">
+                        <li>Online Marketplace</li>
+                        <li>Fast Delivery</li>
+                        <li>Farmer Support</li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h3 class="text-teal-900 font-bold mb-2">Company</h3>
+                    <ul class="space-y-2 text-base">
+                        <li><a href="index.html#contact" class="hover:text-green-600">Contact Us</a></li>
+                        <li><a href="index.html#faq" class="hover:text-green-600">FAQs</a></li>
+                    </ul>
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="border-t mt-10 pt-6 flex flex-col md:flex-row justify-between items-center text-base">
+            <p>© 2026 Farm2Juan. All rights reserved.</p>
+            <div class="flex gap-4 mt-3 md:mt-0">
+            <p class="hover:text-green-600">Terms of Service</p>
+            <span>|</span>
+            <p class="hover:text-green-600">Privacy Policy</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        function Menu(e){
+            let list = document.querySelector('ul');
+
+            e.name === 'menu' ? (e.name = "close",
+            list.classList.add('top-[50px]'),
+            list.classList.add('opacity-100'))
+
+            : (e.name = "menu",
+            list.classList.remove('top-[50px]'),
+            list.classList.remove('opacity-100'))
+        }
+
+    </script>
+
+    <script>
+        const canvas = document.getElementById("gameCanvas");
+        const ctx = canvas.getContext("2d");
+
+        let basket = { x: 160, y: 420, width: 80, height: 60 };
+        let items = [];
+        let score = 0;
+        let lives = 3;
+        let gameRunning = false;
+        let gameState = "start";
+        let exitBtn = { x: canvas.width - 90, y: 15, w: 75, h: 30 };
+
+        const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+
+        function playBeep(type) {
+        const oscillator = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+
+        oscillator.connect(gain);
+        gain.connect(audioCtx.destination);
+
+        if (type === "good") {
+            oscillator.type = "triangle";
+            oscillator.frequency.value = 700;
+        } 
+        else if (type === "bad") {
+            oscillator.type = "square";
+            oscillator.frequency.value = 200;
+        }
+        else if (type === "start") {
+            oscillator.type = "sine";
+            oscillator.frequency.value = 500;
+        }
+        else if (type === "gameover") {
+            oscillator.type = "sawtooth";
+            oscillator.frequency.value = 120;
+        }
+
+        gain.gain.setValueAtTime(0.2, audioCtx.currentTime);
+
+        oscillator.start();
+        oscillator.stop(audioCtx.currentTime + 0.15);
+        }
+
+        const bgImg = new Image();
+        bgImg.src = "https://img.freepik.com/premium-photo/pixelated-landscape-with-trees-sky_1410957-26604.jpg";
+
+        const basketImg = new Image();
+        basketImg.src = "https://png.pngtree.com/png-vector/20230728/ourmid/pngtree-basket-clipart-flat-vector-illustration-of-wicker-basket-with-a-red-png-image_6798879.png";
+
+        const goodImages = [
+        "https://png.pngtree.com/png-vector/20240904/ourmid/pngtree-mango-vector-pixel-art-png-image_13730506.png",
+        "https://png.pngtree.com/png-clipart/20241112/original/pngtree-banana-vector-pixel-art-png-image_16958652.png",
+        "https://png.pngtree.com/png-clipart/20210523/original/pngtree-red-strawberry-pixel-game-fruit-png-image_6316776.png",
+        "https://png.pngtree.com/png-vector/20231214/ourmid/pngtree-pixel-style-vegetable-broccoli-vector-png-image_11337683.png",
+        "https://png.pngtree.com/png-vector/20230506/ourmid/pngtree-eggplant-pixel-art-vector-png-image_7085232.png",
+        "https://static.vecteezy.com/system/resources/thumbnails/019/527/057/small/an-8-bit-retro-styled-pixel-art-illustration-of-a-carrot-free-png.png",
+        "https://png.pngtree.com/png-vector/20240904/ourmid/pngtree-apple-vector-pixel-art-png-image_13730493.png"
+        ].map(src => {
+        const img = new Image();
+        img.src = src;
+        return img;
+        });
+
+        const badImages = [
+        "https://art.pixilart.com/47d889c51be8868.png",
+        "https://art.pixilart.com/5355cc9c3899383.png",
+        "https://png.pngtree.com/png-clipart/20220705/ourmid/pngtree-boom-illustration-game-pixel-png-image_5683821.png"
+        ].map(src => {
+        const img = new Image();
+        img.src = src;
+        return img;
+        });
+
+        let highScore = localStorage.getItem("freshroots_highscore") || 0;
+
+        function getRandomGoodImage() {
+        return goodImages[Math.floor(Math.random() * goodImages.length)];
+        }
+
+        function getRandomBadImage() {
+        return badImages[Math.floor(Math.random() * badImages.length)];
+        }
+
+        function spawnItem() {
+        if (!gameRunning) return;
+
+        let isBad = Math.random() < 0.3;
+
+        items.push({
+            x: Math.random() * (canvas.width - 40),
+            y: 0,
+            size: 40,
+            speed: 2 + Math.random() * 2,
+            bad: isBad,
+            img: isBad ? getRandomBadImage() : getRandomGoodImage()
+        });
+        }
+
+        function drawBackground() {
+        ctx.drawImage(bgImg, 0, 0, canvas.width, canvas.height);
+        }
+
+        function drawBasket() {
+        ctx.drawImage(basketImg, basket.x, basket.y, basket.width, basket.height);
+        }
+
+        function drawItems() {
+        items.forEach(item => {
+            ctx.drawImage(item.img, item.x, item.y, item.size, item.size);
+        });
+        }
+
+        function exitGame() {
+        gameRunning = false;
+        gameState = "start";
+        }
+
+        function isInsideExit(x, y) {
+        return (
+            x >= exitBtn.x &&
+            x <= exitBtn.x + exitBtn.w &&
+            y >= exitBtn.y &&
+            y <= exitBtn.y + exitBtn.h
+        );
+        }
+
+        canvas.addEventListener("click", e => {
+        const rect = canvas.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+
+        if (isInsideExit(x, y)) {
+            exitGame();
+        }
+        });
+
+        canvas.addEventListener("touchstart", e => {
+        const rect = canvas.getBoundingClientRect();
+        const x = e.touches[0].clientX - rect.left;
+        const y = e.touches[0].clientY - rect.top;
+
+        if (isInsideExit(x, y)) {
+            exitGame();
+            return;
+        }
+
+        basket.x = x - basket.width / 2;
+
+        if (gameState === "start" || gameState === "gameover") {
+            startGame();
+        }
+        });
+
+        function drawHUD() {
+        ctx.fillStyle = "white";
+        ctx.font = "18px Arial";
+        ctx.textAlign = "left";
+
+        ctx.fillText("Score: " + score, 15, 35);
+        ctx.fillText("Lives: " + lives, 15, 60);
+        ctx.fillText("High: " + highScore, 15, 85);
+
+        ctx.fillStyle = "black";
+        ctx.fillRect(exitBtn.x, exitBtn.y, exitBtn.w, exitBtn.h);
+
+        ctx.fillStyle = "white";
+        ctx.font = "14px Arial";
+        ctx.textAlign = "center";
+        ctx.fillText("EXIT", exitBtn.x + 37, exitBtn.y + 20);
+        }
+
+        function drawStartScreen() {
+        ctx.fillStyle = "rgba(0,0,0,0.6)";
+        ctx.fillRect(0,0,canvas.width,canvas.height);
+
+        ctx.fillStyle = "white";
+        ctx.textAlign = "center";
+        ctx.font = "32px Arial";
+        ctx.fillText("Harvest Catcher", canvas.width/2, 180);
+
+        ctx.font = "16px Arial";
+        ctx.fillText("Catch fruits & veggies", canvas.width/2, 210);
+        ctx.fillText("Avoid bombs & rotten ones", canvas.width/2, 230);
+        ctx.fillText("Press ENTER to Start", canvas.width/2, 260);
+        }
+
+        function drawGameOver() {
+        ctx.fillStyle = "rgba(0,0,0,0.6)";
+        ctx.fillRect(0,0,canvas.width,canvas.height);
+
+        ctx.fillStyle = "white";
+        ctx.textAlign = "center";
+        ctx.font = "20px Arial";
+
+        ctx.fillText("Game Over", canvas.width/2, 200);
+        ctx.fillText("Score: " + score, canvas.width/2, 230);
+
+        if (score > highScore) {
+            ctx.fillText("NEW HIGH SCORE!", canvas.width/2, 260);
+        }
+
+        ctx.fillText("Press ENTER", canvas.width/2, 300);
+        }
+
+        function updateItems() {
+        for (let i = items.length - 1; i >= 0; i--) {
+            let item = items[i];
+            item.y += item.speed;
+
+            if (
+            item.y + item.size > basket.y &&
+            item.x < basket.x + basket.width &&
+            item.x + item.size > basket.x
+            ) {
+            if (item.bad) {
+            lives--;
+            playBeep("bad"); 
+            } else {
+            score++;
+            playBeep("good"); 
+            }
+
+            items.splice(i, 1);
+            continue;
+            }
+
+            if (item.y > canvas.height) {
+            items.splice(i, 1);
+            }
+        }
+
+        if (lives <= 0) endGame();
+        }
+
+        function gameLoop() {
+        ctx.clearRect(0,0,canvas.width,canvas.height);
+        drawBackground();
+
+        if (gameState === "start") {
+            drawStartScreen();
+        }
+        else if (gameState === "playing") {
+            drawBasket();
+            drawItems();
+            updateItems();
+            drawHUD();
+        }
+        else if (gameState === "gameover") {
+            drawGameOver();
+        }
+
+        requestAnimationFrame(gameLoop);
+        }
+
+        function startGame() {
+        score = 0;
+        lives = 3;
+        items = [];
+        gameRunning = true;
+        gameState = "playing";
+
+        playBeep("start"); 
+        }
+
+        function endGame() {
+        gameRunning = false;
+        gameState = "gameover";
+
+        playBeep("gameover");
+
+        if (score > highScore) {
+            highScore = score;
+            localStorage.setItem("freshroots_highscore", highScore);
+        }
+        }
+
+        document.addEventListener("keydown", e => {
+        if (e.key === "ArrowLeft") basket.x -= 25;
+        if (e.key === "ArrowRight") basket.x += 25;
+
+        if (e.key === "Enter") {
+            if (gameState === "start" || gameState === "gameover") {
+            startGame();
+            }
+        }
+
+        if (e.key === "Escape") {
+            gameState = "start";
+            gameRunning = false;
+        }
+        });
+
+        canvas.addEventListener("touchstart", e => {
+        const touchX = e.touches[0].clientX - canvas.getBoundingClientRect().left;
+
+        basket.x = touchX - basket.width / 2;
+
+        if (gameState === "start" || gameState === "gameover") {
+            startGame();
+        }
+        });
+
+        canvas.addEventListener("touchmove", e => {
+        const touchX = e.touches[0].clientX - canvas.getBoundingClientRect().left;
+        basket.x = touchX - basket.width / 2;
+        });
+
+        setInterval(spawnItem, 1000);
+
+        gameLoop();
+
+    </script>
+
+</body>
+</html>
